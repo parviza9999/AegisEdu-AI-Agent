@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AegisEdu - AI Agentic Learning Evaluation & Tutor</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Plus+Jakarta+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Style Sheet -->
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <!-- Background glowing orbs for visual depth -->
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+    <div class="glow-orb orb-3"></div>
+
+    <div class="app-container">
+        <!-- Navigation Header -->
+        <header class="app-header">
+            <div class="logo-section">
+                <div class="logo-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                <div class="logo-text">Aegis<span>Edu</span></div>
+                <span class="badge">Kaggle Agent Capstone</span>
+            </div>
+            <nav class="nav-links">
+                <button class="nav-btn active" data-target="view-home"><i class="fa-solid fa-house"></i> Home</button>
+                <button class="nav-btn" data-target="view-sandbox-full"><i class="fa-solid fa-cubes"></i> Vector Sandbox</button>
+            </nav>
+            <div class="header-actions">
+                <button id="btn-settings" class="icon-btn" title="API Settings"><i class="fa-solid fa-gear"></i></button>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="app-main">
+            
+            <!-- VIEW: HOME (Setup & Intro) -->
+            <section id="view-home" class="app-view active">
+                <div class="hero-section">
+                    <h1>Improve Learning with <span>Agentic Education</span></h1>
+                    <p class="hero-subtitle">AegisEdu pairs two intelligent agents to evaluate, customize, and teach complex topics. Experience this with an 8th-grade curriculum on Vector vs. Scalar concepts in math and physics.</p>
+                </div>
+
+                <div class="grid-layout">
+                    <!-- Left Panel: Concept Info & Agents Intro -->
+                    <div class="card intro-card">
+                        <h2><i class="fa-solid fa-circle-nodes"></i> How AegisEdu Works</h2>
+                        <div class="agent-timeline">
+                            <div class="timeline-item">
+                                <div class="timeline-icon assessor-color"><i class="fa-solid fa-clipboard-question"></i></div>
+                                <div class="timeline-content">
+                                    <h3>1. Assessor Agent (Evaluation)</h3>
+                                    <p>Asks about the student's interests and builds a dynamic, fun test based on a chosen theme. Evaluates understanding of dimensions, direction, and magnitude.</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-icon tutor-color"><i class="fa-solid fa-chalkboard-user"></i></div>
+                                <div class="timeline-content">
+                                    <h3>2. Tutor Agent (Custom Teaching Plan)</h3>
+                                    <p>Analyzes test answers to find conceptual gaps, then develops a personalized learning map complete with interactive visual diagrams.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Panel: Setup Configuration -->
+                    <div class="card setup-card">
+                        <h2><i class="fa-solid fa-sliders"></i> Configure Your Learning Session</h2>
+                        
+                        <div class="form-group">
+                            <label for="student-name">Student Name</label>
+                            <input type="text" id="student-name" placeholder="Enter student name (e.g., Alex)" value="Alex">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Choose a Fun Theme for the Test</label>
+                            <div class="theme-selector">
+                                <div class="theme-option active" data-theme="space">
+                                    <div class="theme-icon"><i class="fa-solid fa-rocket"></i></div>
+                                    <div class="theme-title">Cosmic Voyage</div>
+                                    <div class="theme-desc">Navigate space ships using coordinates, forces, and speed.</div>
+                                </div>
+                                <div class="theme-option" data-theme="superhero">
+                                    <div class="theme-icon"><i class="fa-solid fa-mask"></i></div>
+                                    <div class="theme-title">Superhero Academy</div>
+                                    <div class="theme-desc">Help heroes save a city using velocity and displacement.</div>
+                                </div>
+                                <div class="theme-option" data-theme="sports">
+                                    <div class="theme-icon"><i class="fa-solid fa-baseball-bat-ball"></i></div>
+                                    <div class="theme-title">Sports Analytics</div>
+                                    <div class="theme-desc">Track sports balls using wind velocity and running speed.</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button id="btn-start-evaluation" class="btn btn-primary btn-block">
+                            <span>Start Evaluation Process</span> <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW: EVALUATION (Test & Assessor Chat) -->
+            <section id="view-evaluation" class="app-view">
+                <div class="split-view">
+                    <!-- Left: Agent Workspace -->
+                    <div class="panel-agent">
+                        <div class="panel-header">
+                            <div class="agent-avatar assessor-color"><i class="fa-solid fa-robot"></i></div>
+                            <div>
+                                <h3>Assessor Agent</h3>
+                                <span class="status-indicator online">Active</span>
+                            </div>
+                        </div>
+                        <div class="agent-chat-container" id="assessor-chat">
+                            <!-- Messages generated dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Right: Test Console -->
+                    <div class="panel-workspace card">
+                        <div class="workspace-header">
+                            <h2><i class="fa-solid fa-clipboard-list"></i> Skill Assessment Console</h2>
+                            <div class="progress-bar-container">
+                                <div class="progress-fill" id="evaluation-progress" style="width: 0%;"></div>
+                            </div>
+                        </div>
+
+                        <div id="test-question-container" class="question-container">
+                            <!-- Dynamic Question UI -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW: DIAGNOSTIC REPORT -->
+            <section id="view-diagnostic" class="app-view">
+                <div class="card diagnostic-card">
+                    <div class="report-header">
+                        <div class="report-title">
+                            <h1>Assessment Diagnostic Report</h1>
+                            <p id="report-meta">Subject: Vectors vs Scalars | Grade 8 Physics</p>
+                        </div>
+                        <div class="score-circle-container">
+                            <div class="score-circle">
+                                <span id="report-score">0%</span>
+                                <span class="score-label">Score</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid-layout cols-2">
+                        <!-- Score Breakdown charts -->
+                        <div class="sub-card">
+                            <h3><i class="fa-solid fa-chart-bar"></i> Skill Mastery Breakdown</h3>
+                            <div class="mastery-item">
+                                <div class="mastery-info">
+                                    <span>Scalar Concepts (Speed, Distance, Mass)</span>
+                                    <span id="mastery-scalar-text">0%</span>
+                                </div>
+                                <div class="mastery-bar"><div class="mastery-fill fill-scalar" id="mastery-scalar" style="width: 0%;"></div></div>
+                            </div>
+                            <div class="mastery-item">
+                                <div class="mastery-info">
+                                    <span>Vector Concepts (Velocity, Displacement, Force)</span>
+                                    <span id="mastery-vector-text">0%</span>
+                                </div>
+                                <div class="mastery-bar"><div class="mastery-fill fill-vector" id="mastery-vector" style="width: 0%;"></div></div>
+                            </div>
+                            <div class="mastery-item">
+                                <div class="mastery-info">
+                                    <span>Directional Awareness & Spatial Logic</span>
+                                    <span id="mastery-direction-text">0%</span>
+                                </div>
+                                <div class="mastery-bar"><div class="mastery-fill fill-direction" id="mastery-direction" style="width: 0%;"></div></div>
+                            </div>
+                        </div>
+
+                        <!-- Recommendations / Summary -->
+                        <div class="sub-card">
+                            <h3><i class="fa-solid fa-circle-info"></i> Agent Analysis Summary</h3>
+                            <div id="assessor-analysis-text">
+                                Analyzing learning profiles...
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="report-actions">
+                        <button id="btn-generate-lesson" class="btn btn-success">
+                            <span>Request Customized Lesson Plan</span> <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW: LESSON PLAN & TUTORING -->
+            <section id="view-lesson" class="app-view">
+                <div class="split-view">
+                    <!-- Left: Tutor Agent Workspace -->
+                    <div class="panel-agent">
+                        <div class="panel-header">
+                            <div class="agent-avatar tutor-color"><i class="fa-solid fa-graduation-cap"></i></div>
+                            <div>
+                                <h3>Tutor Agent</h3>
+                                <span class="status-indicator online">Active</span>
+                            </div>
+                        </div>
+                        <div class="agent-chat-container" id="tutor-chat">
+                            <!-- Messages generated dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Right: Personalized Lesson Content -->
+                    <div class="panel-workspace card" id="lesson-content-container">
+                        <div class="workspace-header">
+                            <h2><i class="fa-solid fa-book-open"></i> Your Personalized Math / Physics Lab</h2>
+                        </div>
+                        
+                        <div id="lesson-plan-body">
+                            <!-- Dynamically loaded custom markdown lesson plan -->
+                            <div class="loading-state">
+                                <i class="fa-solid fa-circle-notch fa-spin"></i>
+                                <p>Tutor Agent is synthesizing your lesson plan. Please wait...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW: VECTOR SANDBOX FULL VIEW -->
+            <section id="view-sandbox-full" class="app-view">
+                <div class="card sandbox-card">
+                    <div class="sandbox-header-container">
+                        <div>
+                            <h2><i class="fa-solid fa-cubes"></i> Vector Sandbox Playground</h2>
+                            <p>Visual learning laboratory: Add vectors, drag them around, and see mathematical consequences in real-time.</p>
+                        </div>
+                        <div class="sandbox-controls">
+                            <button id="btn-clear-sandbox" class="btn btn-secondary btn-sm"><i class="fa-solid fa-rotate-left"></i> Reset Grid</button>
+                        </div>
+                    </div>
+
+                    <div class="sandbox-wrapper">
+                        <!-- Canvas container -->
+                        <div class="canvas-container">
+                            <canvas id="sandbox-canvas"></canvas>
+                        </div>
+
+                        <!-- Sidebar controls -->
+                        <div class="sandbox-sidebar">
+                            <div class="metric-group">
+                                <h3>Active Vector Info</h3>
+                                <div class="metric-grid">
+                                    <div class="metric-card">
+                                        <span class="label">Vector A (Blue)</span>
+                                        <span class="val" id="vec-a-val">Mag: 0 | Dir: 0°</span>
+                                    </div>
+                                    <div class="metric-card">
+                                        <span class="label">Vector B (Purple)</span>
+                                        <span class="val" id="vec-b-val">Mag: 0 | Dir: 0°</span>
+                                    </div>
+                                    <div class="metric-card sum-card">
+                                        <span class="label">Resultant Vector A+B (Gold)</span>
+                                        <span class="val" id="vec-sum-val">Mag: 0 | Dir: 0°</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="sandbox-guide">
+                                <h4><i class="fa-solid fa-circle-question"></i> How to use this:</h4>
+                                <ul>
+                                    <li>Drag the endpoints (circles) of Vector A or Vector B on the grid to change their length and angle.</li>
+                                    <li>Notice how the gold **Resultant Vector** automatically recalculates using the head-to-tail addition method!</li>
+                                    <li>Vectors represent values with both **size (magnitude)** and **direction**. Speed is scalar, velocity is a vector!</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- MODAL: SETTINGS -->
+    <div class="modal" id="modal-settings">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fa-solid fa-key"></i> Settings & Credentials</h2>
+                <button class="close-btn" id="modal-close-settings">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>This project can execute live dynamic evaluation and teaching generation using Google's Gemini API via `gemini-1.5-flash`. Credentials are stored locally in your browser and never sent elsewhere.</p>
+                
+                <div class="form-group">
+                    <label for="input-api-key">Gemini API Key</label>
+                    <input type="password" id="input-api-key" placeholder="AIzaSy...">
+                    <small>Get a key for free from <a href="https://ai.google.dev/" target="_blank">Google AI Studio</a>. If left blank, AegisEdu will run in simulation mode with pre-engineered high-fidelity agent content.</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="model-select">Gemini Model</label>
+                    <select id="model-select">
+                        <option value="gemini-1.5-flash">gemini-1.5-flash (Fast & recommended)</option>
+                        <option value="gemini-1.5-pro">gemini-1.5-pro (Thorough & detailed)</option>
+                    </select>
+                </div>
+
+                <div class="alert alert-success d-none" id="settings-save-alert">
+                    <i class="fa-solid fa-circle-check"></i> Settings saved successfully!
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="btn-save-settings" class="btn btn-primary">Save Settings</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main scripts -->
+    <script src="vector-sandbox.js"></script>
+    <script src="agents.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
